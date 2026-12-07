@@ -12,7 +12,7 @@ mini_pix/
 ├── README.md        # Documentação e guia de apresentação
 └── src/
     ├── banco.rs     # Etapas 1 e 2: Modelagem, Encapsulamento e Regras de Fluxo
-    └── main.rs      # Etapas 3 e 4: Memória (Ownership/Borrowing), Traits e Iteradores
+    └── main.rs      # Etapas 3: Memória (Ownership/Borrowing)
 ```
 
 ### Como executar
