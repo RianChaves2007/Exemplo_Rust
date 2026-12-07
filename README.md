@@ -166,9 +166,9 @@ match transferir(&mut carlos, &mut bruno, 50.0) {
 
 Rust gerencia a memória de forma determinística **sem *Garbage Collector*** e sem `malloc`/`free` manuais:
 
-* **Stack vs. Heap:** Tipos de tamanho fixo (`f64`) ficam na *Stack*; tipos dinâmicos (`String`, `Vec`) ficam na *Heap*.
-* **Ownership (Posse):** Cada valor na *Heap* tem um único dono por vez. Quando o dono sai de escopo, a memória é liberada automaticamente (RAII).
-* **Borrowing (Empréstimo):** Para ler um dado sem transferir a posse (*Move*), passamos uma referência imutável (`&`). O **Borrow Checker** valida essas regras em tempo de compilação, impedindo *use-after-free* e *dangling pointers*.
+>* **Stack vs. Heap:** Tipos de tamanho fixo (`f64`) ficam na *Stack*; tipos dinâmicos (`String`, `Vec`) ficam na *Heap*.
+>* **Ownership (Posse):** Cada valor na *Heap* tem um único dono por vez. Quando o dono sai de escopo, a memória é liberada automaticamente (RAII).
+>* **Borrowing (Empréstimo):** Para ler um dado sem transferir a posse (*Move*), passamos uma referência imutável (`&`). O **Borrow Checker** valida essas regras em tempo de compilação, impedindo *use-after-free* e *dangling pointers*.
 
 ```rust
 // Recebe &Recibo (empréstimo imutável) para ler sem tomar posse da memória na Heap
@@ -187,55 +187,6 @@ println!("[COMPROVANTE] Cliente visualiza: {}\n", recibo1.descricao);
 
 ---
 
-## Etapa 4: Abstração e Paradigmas de Programação
-
-**Arquivo:** `src/main.rs`
-
-* **Abstração (`trait`):** Em vez de herança de classes, Rust usa **composição** por meio de *Traits* (contratos de comportamento), oferecendo polimorfismo de forma limpa e desacoplada.
-* **Paradigma Multiparadigma (Funcional):** O uso de *Closures* (`|r| ...`) e Iteradores encadeados (`.iter().filter().map().sum()`) demonstra o estilo funcional declarativo com **Abstrações de Custo Zero** (*Zero-Cost Abstractions*), compilando com o mesmo desempenho de um laço imperativo em C.
-
-```rust
-trait Tarifavel {
-    fn calcular_tarifa(&self, valor: f64) -> f64;
-}
-
-struct ContaComum;
-struct ContaEmpresarial;
-
-impl Tarifavel for ContaComum {
-    fn calcular_tarifa(&self, valor: f64) -> f64 {
-        valor * 0.01 // 1% de tarifa
-    }
-}
-
-impl Tarifavel for ContaEmpresarial {
-    fn calcular_tarifa(&self, _valor: f64) -> f64 {
-        2.50 // Tarifa fixa
-    }
-}
-```
-
-Processamento em lote no `src/main.rs`:
-
-```rust
-let recibo2 = transferir(&mut ana, &mut bruno, 300.0).unwrap();
-let recibo3 = transferir(&mut bruno, &mut ana, 1500.0).unwrap();
-let historico: Vec<Recibo> = vec![recibo1, recibo2, recibo3];
-
-let total_alto_valor: f64 = historico
-    .iter()
-    .filter(|r| r.valor >= 1000.0) // Closure
-    .map(|r| r.valor)
-    .sum();
-
-println!(
-    "[RELATÓRIO] Soma dos PIX >= R$ 1.000,00: R$ {:.2}",
-    total_alto_valor
-);
-```
-
----
-
 ## Resumo dos Conceitos de LP Abordados
 
 | Etapa | Arquivo | Conceitos de Linguagens de Programação |
@@ -243,11 +194,16 @@ println!(
 | **Etapa 1** | `src/banco.rs` | Valores, Sistemas de Tipos (Tipos Algébricos) e Encapsulamento |
 | **Etapa 2** | `src/banco.rs` / `main.rs` | Amarrações (`let`/`mut`) e Sequenciadores (`match`, `Result`) |
 | **Etapa 3** | `src/main.rs` | Armazenamento (*Stack/Heap*, *Ownership*, *Borrowing*, RAII) |
-| **Etapa 4** | `src/main.rs` | Abstração (*Traits*) e Paradigmas de Programação (Funcional/Iteradores) |
 
 ---
 
 ## Referências Recomendadas
 
 * **Documentação Oficial do Rust (PT-BR):** [https://rust-lang.org/pt-BR/](https://rust-lang.org/pt-BR/)
+
 * **W3Schools Rust Tutorial:** [https://www.w3schools.com/rust/index.php](https://www.w3schools.com/rust/index.php)
+
+
+* ***“A Linguagem de Programação Rust”*** – https://doc.rust-lang.org/book/
+
+* ***“Rust Por Exemplos”*** – https://doc.rust-lang.org/rust-by-example/hello.html

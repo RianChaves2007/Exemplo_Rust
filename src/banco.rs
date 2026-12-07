@@ -1,6 +1,3 @@
-
-// ETAPA 1: Valores, Sistemas de Tipos (Tipos Algébricos) e Encapsulamento
-
 #[derive(Debug, PartialEq)]
 pub enum StatusConta {
     Ativa,
@@ -8,6 +5,7 @@ pub enum StatusConta {
 }
 
 // Enum carregando dados: modela falhas no sistema de tipos (substitui null e exceções)
+//#[allow(dead_code)]
 #[derive(Debug)]
 pub enum ErroTransacao {
     SaldoInsuficiente { disponivel: f64, solicitado: f64 },
@@ -39,8 +37,6 @@ impl Conta {
         self.status = StatusConta::Bloqueada;
     }
 }
-
-// ETAPA 2: Amarrações (let / let mut) e Sequenciadores (match / Result)
 
 #[derive(Debug)]
 pub struct Recibo {
